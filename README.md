@@ -75,4 +75,4 @@ Las pruebas comparan Dijkstra y A\* con una búsqueda por fuerza bruta en ciento
 
 ## Licencia
 
-[MIT](LICENSE). La tipografía es [Overpass](https://github.com/RedHatOfficial/Overpass), con licencia SIL Open Font License.
+[MIT](LICENSE). La tipografía es [Overpass](https://github.com/RedHatOfficial/Overpass), con licencia SIL Open Font License, y los iconos son de [Phosphor](https://phosphoricons.com), con licencia MIT.
