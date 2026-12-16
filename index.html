@@ -27,22 +27,44 @@
         Rumbo
       </h1>
       <p class="lema">Dibuja un mapa y mira cómo busca el camino cada algoritmo.</p>
-      <button id="tema" class="boton boton--discreto" type="button"></button>
+      <button id="tema" class="boton-icono" type="button">
+        <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+          />
+        </svg>
+        <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" />
+        </svg>
+      </button>
     </header>
 
     <main>
       <div class="mandos">
-        <button id="iniciar" class="boton boton--principal" type="button">
-          <span class="icono" aria-hidden="true"></span><span id="iniciar-texto">Iniciar</span>
+        <button id="iniciar" class="reproducir" type="button">
+          <svg class="icono icono-iniciar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5Z" /></svg>
+          <svg class="icono icono-pausar" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" />
+          </svg>
+          <span id="iniciar-texto">Iniciar</span>
         </button>
-        <button id="paso" class="boton" type="button">Un paso</button>
+        <button id="paso" class="boton" type="button">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7ZM16.5 5h3v14h-3z" /></svg>
+          Un paso
+        </button>
+        <button id="limpiar-camino" class="boton" type="button">
+          <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 3.5v4h4" />
+          </svg>
+          <span>Limpiar<span class="solo-ancha"> camino</span></span>
+        </button>
         <label class="velocidad">
           Velocidad
           <input id="velocidad" type="range" min="1" max="5" step="1" value="4" />
         </label>
-        <button id="limpiar-camino" class="boton" type="button">Limpiar camino</button>
-        <label class="casilla">
-          <input id="comparar" type="checkbox" />
+        <label class="interruptor">
+          <input id="comparar" type="checkbox" role="switch" />
           <span>Comparar<span class="solo-ancha"> dos algoritmos</span></span>
         </label>
       </div>
@@ -50,97 +72,124 @@
       <div id="paneles" class="paneles"></div>
       <p id="veredicto" class="veredicto" role="status"></p>
 
-      <fieldset class="grupo pinceles">
-        <legend>Pintar</legend>
-        <label class="opcion">
-          <input type="radio" name="pincel" value="muro" checked />
-          <span><i class="muestra muestra--muro"></i>Muro</span>
-        </label>
-        <label class="opcion">
-          <input type="radio" name="pincel" value="barro" />
-          <span><i class="muestra muestra--barro"></i>Barro <small>coste 3</small></span>
-        </label>
-        <label class="opcion">
-          <input type="radio" name="pincel" value="agua" />
-          <span><i class="muestra muestra--agua"></i>Agua <small>coste 6</small></span>
-        </label>
-        <label class="opcion">
-          <input type="radio" name="pincel" value="libre" />
-          <span><i class="muestra muestra--libre"></i>Borrar</span>
-        </label>
-      </fieldset>
+      <div class="herramientas">
+        <fieldset class="grupo pinceles">
+          <legend>Pintar</legend>
+          <label class="terreno">
+            <input type="radio" name="pincel" value="muro" checked />
+            <span class="terreno__muestra terreno__muestra--muro"></span>
+            <span class="terreno__nombre">Muro</span>
+          </label>
+          <label class="terreno">
+            <input type="radio" name="pincel" value="barro" />
+            <span class="terreno__muestra terreno__muestra--barro"></span>
+            <span class="terreno__nombre">Barro <small>coste 3</small></span>
+          </label>
+          <label class="terreno">
+            <input type="radio" name="pincel" value="agua" />
+            <span class="terreno__muestra terreno__muestra--agua"></span>
+            <span class="terreno__nombre">Agua <small>coste 6</small></span>
+          </label>
+          <label class="terreno">
+            <input type="radio" name="pincel" value="libre" />
+            <span class="terreno__muestra terreno__muestra--libre"></span>
+            <span class="terreno__nombre">Borrar</span>
+          </label>
+        </fieldset>
 
-      <fieldset class="grupo">
-        <legend>Generar mapa</legend>
-        <button class="boton" type="button" data-mapa="laberinto">Laberinto</button>
-        <button class="boton" type="button" data-mapa="muros">Muros al azar</button>
-        <button class="boton" type="button" data-mapa="charcas">Charcas</button>
-        <button id="limpiar-todo" class="boton" type="button">Vaciar mapa</button>
-      </fieldset>
-
-      <section class="ayuda">
-        <ul class="leyenda" aria-label="Leyenda">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="trazo" d="M3 20.5 12 4l9 16.5Z" /></svg>
-            Inicio
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle class="trazo" cx="12" cy="12" r="9.5" />
-              <circle class="trazo" cx="12" cy="12" r="5" />
+        <fieldset class="grupo">
+          <legend>Mapa nuevo</legend>
+          <button class="boton" type="button" data-mapa="laberinto">
+            <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.5 3.5h17v17h-17zM3.5 9.5h9M11.5 15h9M15 3.5v6M8.5 15v5.5" />
             </svg>
-            Meta
-          </li>
-          <li><i class="muestra muestra--cola"></i>En cola para explorar</li>
-          <li><i class="muestra muestra--explorada"></i>Explorada (de las primeras a las últimas)</li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="trazo trazo--grueso" d="M2 17h9V7h11" /></svg>
-            Camino encontrado
-          </li>
-        </ul>
-        <p>
-          Arrastra sobre el mapa para pintar con lo que tengas elegido; si empiezas sobre una casilla ya pintada,
-          borras. El triángulo y el círculo se mueven arrastrándolos. Una casilla normal cuesta 1.
-        </p>
-        <details>
-          <summary>Usarlo con el teclado</summary>
-          <dl class="atajos">
-            <div>
-              <dt><kbd>Espacio</kbd></dt>
-              <dd>Iniciar o pausar</dd>
-            </div>
-            <div>
-              <dt><kbd>S</kbd></dt>
-              <dd>Dar un paso</dd>
-            </div>
-            <div>
-              <dt><kbd>C</kbd></dt>
-              <dd>Limpiar el camino</dd>
-            </div>
-            <div>
-              <dt><kbd>1</kbd> a <kbd>5</kbd></dt>
-              <dd>Elegir algoritmo</dd>
-            </div>
-            <div>
-              <dt><kbd>Flechas</kbd></dt>
-              <dd>Mover el cursor por el mapa (con el mapa enfocado)</dd>
-            </div>
-            <div>
-              <dt><kbd>Intro</kbd></dt>
-              <dd>Pintar o borrar la casilla del cursor</dd>
-            </div>
-            <div>
-              <dt><kbd>I</kbd> y <kbd>M</kbd></dt>
-              <dd>Llevar el inicio o la meta al cursor</dd>
-            </div>
-          </dl>
-        </details>
-      </section>
+            Laberinto
+          </button>
+          <button class="boton" type="button" data-mapa="muros">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h5v5H3zM14 5h5v5h-5zM8 11h5v5H8zM3 16h5v5H3zM16 16h5v5h-5z" />
+            </svg>
+            Muros al azar
+          </button>
+          <button class="boton" type="button" data-mapa="charcas">
+            <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 13.5c0-4.5 3.5-8 8-8s7 3 7 6.5-3 7.5-8 7.5-7-2-7-6Z" />
+              <path d="M9 12h4M11 15.5h4" />
+            </svg>
+            Charcas
+          </button>
+          <button id="limpiar-todo" class="boton" type="button">
+            <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.5 3.5h17v17h-17z" stroke-dasharray="3 3" />
+            </svg>
+            Vacío
+          </button>
+        </fieldset>
+      </div>
     </main>
 
+    <section class="uso" aria-labelledby="uso-titulo">
+      <h2 id="uso-titulo">Cómo se usa</h2>
+      <div class="uso__columnas">
+        <p>
+          <strong>Pintar.</strong> Arrastra sobre el mapa con el terreno que tengas elegido. Si empiezas sobre una
+          casilla ya pintada, la borras.
+        </p>
+        <p>
+          <strong>Mover.</strong> Arrastra el
+          <svg class="glifo" viewBox="0 0 24 24" role="img" aria-label="triángulo">
+            <path d="M3 20.5 12 4l9 16.5Z" />
+          </svg>
+          de salida y el
+          <svg class="glifo" viewBox="0 0 24 24" role="img" aria-label="círculo">
+            <circle cx="12" cy="12" r="9.5" />
+            <circle cx="12" cy="12" r="5" />
+          </svg>
+          de meta. Si ya había un resultado, se recalcula mientras los mueves.
+        </p>
+        <p>
+          <strong>Costes.</strong> Entrar en una casilla normal cuesta 1; en el barro, 3, y en el agua, 6. Dijkstra y A*
+          lo tienen en cuenta; los demás, no.
+        </p>
+      </div>
+      <details>
+        <summary>Atajos de teclado</summary>
+        <dl class="atajos">
+          <div>
+            <dt><kbd>Espacio</kbd></dt>
+            <dd>Iniciar o pausar</dd>
+          </div>
+          <div>
+            <dt><kbd>S</kbd></dt>
+            <dd>Dar un paso</dd>
+          </div>
+          <div>
+            <dt><kbd>C</kbd></dt>
+            <dd>Limpiar el camino</dd>
+          </div>
+          <div>
+            <dt><kbd>1</kbd> a <kbd>5</kbd></dt>
+            <dd>Elegir algoritmo</dd>
+          </div>
+          <div>
+            <dt><kbd>Flechas</kbd></dt>
+            <dd>Mover el cursor por el mapa (con el mapa enfocado)</dd>
+          </div>
+          <div>
+            <dt><kbd>Intro</kbd></dt>
+            <dd>Pintar o borrar la casilla del cursor</dd>
+          </div>
+          <div>
+            <dt><kbd>I</kbd> y <kbd>M</kbd></dt>
+            <dd>Llevar la salida o la meta al cursor</dd>
+          </div>
+        </dl>
+      </details>
+    </section>
+
     <footer class="pie">
-      Hecho por <a href="https://github.com/fbravodev">Ferran Bravo</a>.
-      <a href="https://github.com/fbravodev/visualizador-rutas">Código en GitHub</a>.
+      Hecho por <a href="https://github.com/fbravodev">Ferran Bravo</a>. El código está en
+      <a href="https://github.com/fbravodev/visualizador-rutas">GitHub</a>.
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

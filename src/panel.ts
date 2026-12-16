@@ -11,6 +11,11 @@ const BORDE = 1.5;
 
 const numero = new Intl.NumberFormat('es');
 
+/** «1 paso», «12 pasos»: la cifra resaltada y la palabra en singular o plural. */
+function cuenta(cantidad: number, singular: string, plural: string): string {
+  return `<strong>${numero.format(cantidad)}</strong> ${cantidad === 1 ? singular : plural}`;
+}
+
 /** Un mapa con su algoritmo: lleva la búsqueda paso a paso y muestra sus cifras. */
 export class Panel {
   readonly raiz = document.createElement('article');
@@ -25,6 +30,7 @@ export class Panel {
   /** Momento del último cambio de cada casilla, para animarlo. */
   readonly cuando: Float64Array;
   exploradas = 0;
+  enCola = 0;
   /** El camino encontrado: `null` mientras la búsqueda no acaba y vacío si no hay ninguno. */
   camino: number[] | null = null;
   cuandoCamino = 0;
@@ -37,34 +43,39 @@ export class Panel {
     this.cuando = new Float64Array(casillas);
 
     const opciones = ALGORITMOS.map(
-      (ficha) =>
-        `<label class="opcion"><input type="radio" name="algoritmo-${indice}" value="${ficha.id}" /><span>${ficha.nombre}</span></label>`,
+      (ficha) => `
+        <label class="algoritmo" data-optimo="${ficha.optimo}">
+          <input type="radio" name="algoritmo-${indice}" value="${ficha.id}" />
+          <span class="algoritmo__nombre">${ficha.nombre}</span>
+          <span class="algoritmo__nota">${ficha.nota}</span>
+        </label>`,
     );
     this.raiz.className = 'panel';
     this.raiz.innerHTML = `
+      <fieldset class="algoritmos">
+        <legend class="oculto">Algoritmo</legend>
+        ${opciones.join('')}
+      </fieldset>
       <div class="panel__marco">
         <canvas class="mapa" tabindex="0" role="application"
-          aria-label="Mapa. Flechas para mover el cursor, Intro para pintar o borrar, I y M para llevar el inicio y la meta al cursor."></canvas>
+          aria-label="Mapa. Flechas para mover el cursor, Intro para pintar o borrar, I y M para llevar la salida y la meta al cursor."></canvas>
+      </div>
+      <div class="lectura">
+        <p><i class="muestra muestra--explorada"></i><span data-lectura="exploradas"></span></p>
+        <p><i class="muestra muestra--cola"></i><span data-lectura="cola"></span></p>
+        <p class="lectura__camino" role="status">
+          <svg class="muestra muestra--camino" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h8V6h10" /></svg>
+          <span data-lectura="camino"></span>
+        </p>
       </div>
       <div class="ficha">
-        <div class="ficha__algoritmos" role="radiogroup" aria-label="Algoritmo">${opciones.join('')}</div>
-        <div class="ficha__texto">
-          <h2></h2>
-          <p class="garantia"></p>
-          <p class="explicacion"></p>
-        </div>
-        <dl class="cifras">
-          <div><dt>Casillas exploradas</dt><dd data-cifra="exploradas"></dd></div>
-          <div><dt>Pasos del camino</dt><dd data-cifra="pasos"></dd></div>
-          <div><dt>Coste del camino</dt><dd data-cifra="coste"></dd></div>
-        </dl>
-        <p class="aviso" role="status" hidden>
-          No hay camino. La meta ha quedado encerrada: borra algún muro o muévela.
-        </p>
+        <h2></h2>
+        <p class="garantia"></p>
+        <p class="explicacion"></p>
       </div>`;
     this.marco = this.raiz.querySelector('.panel__marco')!;
     this.lienzo = this.raiz.querySelector('canvas')!;
-    this.raiz.querySelector('.ficha__algoritmos')!.addEventListener('change', (evento) => {
+    this.raiz.querySelector('.algoritmos')!.addEventListener('change', (evento) => {
       this.elegir((evento.target as HTMLInputElement).value);
       alElegir();
     });
@@ -91,14 +102,13 @@ export class Panel {
     this.lienzo.width = lado * mundo.c.columnas;
     this.lienzo.height = lado * mundo.c.filas;
     this.lienzo.style.width = `${this.lienzo.width / devicePixelRatio}px`;
-    // La ficha, cuando va debajo del mapa, mide lo mismo que él.
-    this.raiz.style.setProperty('--ancho-mapa', this.lienzo.style.width);
   }
 
   limpiar(): void {
     this.busqueda = null;
     this.estado.fill(SIN_VER);
     this.exploradas = 0;
+    this.enCola = 0;
     this.camino = null;
   }
 
@@ -116,6 +126,7 @@ export class Panel {
       this.coste = costeCamino(mundo.c, value);
       return;
     }
+    if (this.estado[value.explorada] === EN_COLA) this.enCola--;
     this.estado[value.explorada] = EXPLORADA;
     this.orden[value.explorada] = this.exploradas++;
     this.cuando[value.explorada] = instante;
@@ -123,6 +134,7 @@ export class Panel {
       if (this.estado[casilla] !== SIN_VER) continue;
       this.estado[casilla] = EN_COLA;
       this.cuando[casilla] = instante;
+      this.enCola++;
     }
   }
 
@@ -133,14 +145,24 @@ export class Panel {
   }
 
   mostrarCifras(): void {
-    const hayCamino = this.terminada && this.camino!.length > 0;
-    this.cifra('exploradas', this.exploradas);
-    this.cifra('pasos', hayCamino ? this.camino!.length - 1 : null);
-    this.cifra('coste', hayCamino ? this.coste : null);
-    this.raiz.querySelector<HTMLElement>('.aviso')!.hidden = !this.terminada || hayCamino;
+    this.leer('exploradas', cuenta(this.exploradas, 'casilla explorada', 'casillas exploradas'));
+    this.leer('cola', cuenta(this.enCola, 'casilla en cola', 'casillas en cola'));
+
+    const linea = this.raiz.querySelector<HTMLElement>('.lectura__camino')!;
+    if (this.camino === null) {
+      linea.dataset.estado = 'espera';
+      this.leer('camino', this.busqueda ? 'Buscando la meta…' : 'El camino aparece al llegar a la meta');
+    } else if (this.camino.length === 0) {
+      linea.dataset.estado = 'ninguno';
+      this.leer('camino', '<strong>No hay camino.</strong> La meta ha quedado encerrada: borra algún muro o muévela.');
+    } else {
+      linea.dataset.estado = 'encontrado';
+      const pasos = cuenta(this.camino.length - 1, 'paso', 'pasos');
+      this.leer('camino', `${pasos}, coste <strong>${numero.format(this.coste)}</strong>`);
+    }
   }
 
-  private cifra(nombre: string, valor: number | null): void {
-    this.raiz.querySelector(`[data-cifra="${nombre}"]`)!.textContent = valor === null ? '–' : numero.format(valor);
+  private leer(nombre: string, html: string): void {
+    this.raiz.querySelector(`[data-lectura="${nombre}"]`)!.innerHTML = html;
   }
 }

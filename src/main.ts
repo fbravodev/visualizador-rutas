@@ -1,7 +1,6 @@
-import '@fontsource/barlow/latin-400.css';
-import '@fontsource/barlow/latin-500.css';
-import '@fontsource/barlow/latin-600.css';
-import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/overpass/latin-400.css';
+import '@fontsource/overpass/latin-600.css';
+import '@fontsource/overpass/latin-800.css';
 import './estilos.css';
 
 import { leerColores } from './colores';
@@ -199,7 +198,8 @@ function cuadro(instante: number): void {
 
 function ponerTema(tema: string): void {
   document.documentElement.dataset.tema = tema;
-  botonTema.textContent = tema === 'oscuro' ? 'Tema claro' : 'Tema oscuro';
+  botonTema.title = tema === 'oscuro' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+  botonTema.setAttribute('aria-label', botonTema.title);
   colores = leerColores();
   pedirDibujo();
 }

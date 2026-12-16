@@ -1,19 +1,20 @@
 /*
- * Identidad: un mapa de orientación. Papel claro, muros en tinta, agua azul, barro ocre,
- * lo explorado en amarillo y el recorrido sobreimpreso en púrpura, con el triángulo de
- * salida y el doble círculo de meta. La ficha de cada algoritmo imita la hoja de controles:
- * una tabla de recuadros con rayas finas.
+ * Identidad: un mapa de orientación. El mapa manda; lo de alrededor es su margen.
+ * Tipografía Overpass, heredera de la rotulación de carreteras. Sin tarjetas ni recuadros:
+ * los grupos se separan con aire y alineación. Los colores de los mandos salen del propio
+ * mapa (tinta, papel y el púrpura del recorrido), y lo que cuenta cada cifra se reconoce
+ * por la misma muestra con que aparece en el mapa.
  */
 
 :root {
-  --fuente: 'Barlow', system-ui, sans-serif;
-  --fuente-estrecha: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fuente: 'Overpass', system-ui, sans-serif;
 
   --pagina: #ecefe6;
-  --superficie: #fbfcf8;
   --tinta: #1d2320;
-  --tinta-suave: #515c55;
-  --raya: #c3cabd;
+  --tinta-suave: #4f5a53;
+  --raya: #c9cfc3;
+  --relleno: #dde2d6;
+  --relleno-fuerte: #cdd4c6;
   --ruta: #b4129a;
   --sobre-ruta: #ffffff;
 
@@ -34,11 +35,12 @@
 }
 
 [data-tema='oscuro'] {
-  --pagina: #121916;
-  --superficie: #1a231f;
+  --pagina: #141b18;
   --tinta: #e7ede8;
   --tinta-suave: #a3b0a8;
-  --raya: #35423c;
+  --raya: #33403a;
+  --relleno: #222c28;
+  --relleno-fuerte: #2e3a35;
   --ruta: #ff6ad3;
   --sobre-ruta: #2b0a25;
 
@@ -70,7 +72,7 @@ body {
   padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem;
   background: var(--pagina);
   color: var(--tinta);
-  font: 400 1rem/1.5 var(--fuente);
+  font: 400 1rem/1.55 var(--fuente);
 }
 
 h1,
@@ -78,10 +80,14 @@ h2,
 p,
 dl,
 dd,
-ul,
 fieldset {
   margin: 0;
   padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
 }
 
 :focus-visible {
@@ -93,6 +99,22 @@ fieldset {
   display: none !important;
 }
 
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+a {
+  color: var(--tinta);
+  text-decoration-color: var(--ruta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
 /* ── Cabecera ─────────────────────────────────────────────────────────────── */
 
 .cabecera {
@@ -100,141 +122,135 @@ fieldset {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1.5rem;
-  padding-block: 1.25rem 1rem;
+  padding-block: 1.5rem 1.25rem;
 }
 
 .marca {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font: 600 2.25rem/1 var(--fuente-estrecha);
-  letter-spacing: 0.01em;
+  gap: 0.65rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .marca__dibujo {
-  height: 1.5rem;
+  height: 1.4rem;
   fill: none;
   stroke: var(--ruta);
-  stroke-width: 2.4;
+  stroke-width: 2.6;
   stroke-linejoin: round;
 }
 
 .lema {
-  flex: 1 1 16rem;
+  flex: 1 1 18rem;
   color: var(--tinta-suave);
+  padding-top: 0.2em;
 }
 
-/* ── Botones y opciones ───────────────────────────────────────────────────── */
+/* ── Botones ──────────────────────────────────────────────────────────────── */
 
-.boton {
+.boton,
+.reproducir,
+.boton-icono {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-  padding: 0.3rem 0.9rem;
-  border: 1.5px solid var(--tinta);
-  border-radius: 3px;
-  background: var(--superficie);
+  justify-content: center;
+  border: 0;
   color: var(--tinta);
-  font: 600 1.125rem/1.2 var(--fuente-estrecha);
-  letter-spacing: 0.01em;
+  font: 600 0.9375rem/1 var(--fuente);
   cursor: pointer;
 }
 
-.boton:hover:not(:disabled) {
-  background: var(--tinta);
-  color: var(--superficie);
+.boton {
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.15em 0.95rem 0;
+  border-radius: 6px;
+  background: var(--relleno);
 }
 
-.boton:active:not(:disabled) {
+.boton:hover:not(:disabled),
+.boton-icono:hover {
+  background: var(--relleno-fuerte);
+}
+
+.boton:active:not(:disabled),
+.reproducir:active {
   translate: 0 1px;
 }
 
 .boton:disabled {
-  opacity: 0.4;
+  color: color-mix(in srgb, var(--tinta) 38%, transparent);
   cursor: default;
 }
 
-.boton--principal {
-  min-width: 8rem;
-  border-color: var(--ruta);
-  background: var(--ruta);
-  color: var(--sobre-ruta);
-}
-
-.boton--principal:hover:not(:disabled) {
-  background: var(--ruta);
-  color: var(--sobre-ruta);
-  filter: brightness(1.12);
-}
-
-.boton--discreto {
-  min-height: 2rem;
-  border-color: var(--raya);
-  background: none;
-  font-size: 1rem;
-}
-
-/* Triángulo de «iniciar», que pasa a dos barras mientras la búsqueda está en marcha. */
 .icono {
-  width: 0.7em;
-  height: 0.8em;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: -0.15em;
+  fill: currentColor;
 }
 
-[data-fase='buscando'] .icono {
-  background: linear-gradient(90deg, currentColor 36%, transparent 36% 64%, currentColor 64%);
-  clip-path: none;
+.icono--trazo {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Una opción es un botón de radio con aspecto de recuadro; la elegida queda en tinta. */
-.opcion {
-  display: flex;
-  cursor: pointer;
+/* Iniciar lleva el triángulo de la salida: es lo que pone en marcha la ruta. */
+.reproducir {
+  gap: 0.6rem;
+  min-width: 9.5rem;
+  min-height: 2.75rem;
+  padding: 0.15em 1.25rem 0 1rem;
+  border-radius: 6px;
+  background: var(--ruta);
+  color: var(--sobre-ruta);
+  font-size: 1rem;
+  font-weight: 800;
 }
 
-.opcion input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
+.reproducir:hover {
+  filter: brightness(1.1);
 }
 
-.opcion span {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-height: 2.5rem;
-  padding: 0.3rem 0.75rem;
-  font: 600 1.125rem/1.2 var(--fuente-estrecha);
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+.icono-pausar,
+[data-fase='buscando'] .icono-iniciar {
+  display: none;
 }
 
-.opcion small {
-  color: var(--tinta-suave);
-  font: 400 0.8125rem/1 var(--fuente);
+[data-fase='buscando'] .icono-pausar {
+  display: block;
 }
 
-.opcion:hover span {
-  background: color-mix(in srgb, var(--tinta) 10%, transparent);
+.boton-icono {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--relleno);
 }
 
-.opcion input:checked + span {
-  background: var(--tinta);
-  color: var(--superficie);
+.boton-icono svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
-.opcion input:checked + span small {
-  color: inherit;
+.icono-luna,
+[data-tema='oscuro'] .icono-sol {
+  display: none;
 }
 
-.opcion input:focus-visible + span {
-  outline: 3px solid var(--ruta);
-  outline-offset: 2px;
-  position: relative;
+[data-tema='oscuro'] .icono-luna {
+  display: block;
 }
 
 /* ── Mandos ───────────────────────────────────────────────────────────────── */
@@ -243,47 +259,101 @@ fieldset {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem 0.5rem;
   margin-bottom: 1.25rem;
 }
 
 .velocidad,
-.casilla {
+.interruptor {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   min-height: 2.5rem;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.velocidad {
+  margin-left: 1rem;
 }
 
 .velocidad input {
-  width: 7.5rem;
+  width: 7rem;
   accent-color: var(--ruta);
 }
 
-.casilla {
+.interruptor {
   margin-left: auto;
   cursor: pointer;
 }
 
-.casilla input {
-  width: 1.15rem;
-  height: 1.15rem;
-  accent-color: var(--ruta);
+.interruptor input {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 1rem;
+  background: var(--relleno-fuerte);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
 }
 
-/* ── Paneles ──────────────────────────────────────────────────────────────── */
+.interruptor input::before {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--tinta);
+  content: '';
+  transition: translate 0.15s;
+}
+
+.interruptor input:checked {
+  background: var(--ruta);
+}
+
+.interruptor input:checked::before {
+  background: var(--sobre-ruta);
+  translate: 1rem 0;
+}
+
+/* ── Paneles: el mapa y, a su lado, el algoritmo, sus cifras y su explicación ── */
 
 .paneles {
   display: grid;
-  gap: 1.5rem;
+  gap: 2.5rem;
 }
 
 .panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'mapa algoritmos'
+    'mapa lectura'
+    'mapa ficha';
   align-items: start;
-  gap: 1.5rem;
+  gap: 1.5rem 2.5rem;
+}
+
+.algoritmos {
+  grid-area: algoritmos;
+}
+
+.panel__marco {
+  grid-area: mapa;
+}
+
+.lectura {
+  grid-area: lectura;
+}
+
+.ficha {
+  grid-area: ficha;
 }
 
 .mapa {
@@ -300,47 +370,140 @@ fieldset {
   outline-offset: 4px;
 }
 
-.ficha {
-  max-width: calc(var(--ancho-mapa) + 3px);
-  border: 1.5px solid var(--tinta);
-  background: var(--superficie);
-}
-
-.ficha__algoritmos {
+/* La lista de algoritmos hace también de clave: al lado de cada uno, lo que garantiza. */
+.algoritmos {
   display: flex;
-  border-bottom: 1.5px solid var(--tinta);
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
-.ficha__algoritmos .opcion {
-  flex: 1 1 auto;
+.algoritmo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0.8rem 0.45rem;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.ficha__algoritmos .opcion + .opcion {
-  border-left: 1px solid var(--raya);
+.algoritmo input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.ficha__algoritmos .opcion span {
-  padding-inline: 0.5rem;
+.algoritmo__nombre {
+  font-weight: 800;
+  font-size: 1.0625rem;
 }
 
-.ficha__texto {
-  padding: 1rem 1.1rem 1.15rem;
+.algoritmo__nota {
+  justify-self: end;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
 }
 
-.ficha__texto h2 {
-  font: 600 1.75rem/1.1 var(--fuente-estrecha);
+.algoritmo[data-optimo='true'] .algoritmo__nota {
+  color: var(--ruta);
+  font-weight: 600;
+}
+
+.algoritmo:hover {
+  background: var(--relleno);
+}
+
+.algoritmo:has(input:checked) {
+  background: var(--tinta);
+  color: var(--pagina);
+}
+
+.algoritmo:has(input:checked) .algoritmo__nota {
+  color: color-mix(in srgb, var(--pagina) 80%, transparent);
+}
+
+.algoritmo:has(input:focus-visible) {
+  outline: 3px solid var(--ruta);
+  outline-offset: 2px;
+}
+
+/* Las cifras de la búsqueda hacen de leyenda: cada una lleva la muestra de lo que cuenta. */
+.lectura {
+  display: grid;
+  gap: 0.4rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--raya);
+}
+
+.lectura p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  line-height: 1.35;
+}
+
+.lectura strong {
+  font-weight: 800;
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.muestra {
+  flex: none;
+  align-self: center;
+  width: 1.75rem;
+  height: 0.9rem;
+}
+
+.muestra--explorada {
+  background: linear-gradient(90deg, var(--mapa-explorada-a), var(--mapa-explorada-b));
+}
+
+.muestra--cola {
+  background:
+    radial-gradient(circle, var(--mapa-cola) 0 0.2rem, transparent 0.21rem) 0 50% / 0.6rem 100% repeat-x,
+    var(--mapa-fondo);
+  box-shadow: inset 0 0 0 1px var(--mapa-linea);
+}
+
+.muestra--camino {
+  height: 1.4rem;
+  fill: none;
+  stroke: var(--ruta);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lectura__camino[data-estado='espera'] {
+  color: var(--tinta-suave);
+}
+
+.lectura__camino[data-estado='ninguno'] {
+  color: var(--ruta);
+  font-weight: 600;
+}
+
+.lectura__camino[data-estado='ninguno'] strong {
+  font-size: inherit;
+}
+
+.ficha h2 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .garantia {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
-  margin-block: 0.5rem 0.75rem;
+  gap: 0.55rem;
+  margin-block: 0.4rem 0.7rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-/* Marca delante de la garantía: círculo lleno si el camino es siempre el mejor, hueco si no. */
 .garantia::before {
   flex: none;
   width: 0.7rem;
@@ -355,204 +518,44 @@ fieldset {
 }
 
 .explicacion {
+  max-width: 62ch;
   color: var(--tinta-suave);
   font-size: 0.9375rem;
 }
 
-.cifras {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1.5px solid var(--tinta);
-}
-
-.cifras div {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.35rem;
-  padding: 0.6rem 0.75rem 0.5rem;
-}
-
-.cifras div + div {
-  border-left: 1px solid var(--raya);
-}
-
-.cifras dt {
-  color: var(--tinta-suave);
-  font-size: 0.8125rem;
-  line-height: 1.2;
-}
-
-.cifras dd {
-  font: 600 2.25rem/1 var(--fuente-estrecha);
-  font-variant-numeric: tabular-nums;
-}
-
-.aviso {
-  padding: 0.6rem 0.75rem;
-  background: var(--ruta);
-  color: var(--sobre-ruta);
-  font-weight: 500;
-  line-height: 1.35;
-}
-
 .veredicto {
-  max-width: 70ch;
-  margin-top: 1rem;
+  max-width: 64ch;
+  margin-top: 1.5rem;
   font-size: 1.125rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .veredicto:empty {
   display: none;
 }
 
-/* ── Pintar y generar ─────────────────────────────────────────────────────── */
-
-.grupo {
-  display: flex;
-  margin-top: 1.25rem;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  border: 0;
-}
-
-.grupo legend {
-  float: left;
-  margin-right: 0.35rem;
-  font-weight: 500;
-}
-
-.pinceles .opcion span {
-  border: 1.5px solid var(--tinta);
-  border-radius: 3px;
-  background: var(--superficie);
-}
-
-.muestra {
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid var(--tinta-suave);
-}
-
-.muestra--muro {
-  background: var(--mapa-muro);
-}
-
-.muestra--barro {
-  background: var(--mapa-barro);
-}
-
-.muestra--agua {
-  background: var(--mapa-agua);
-}
-
-.muestra--libre {
-  background: var(--mapa-fondo);
-}
-
-.muestra--cola {
-  border-color: var(--raya);
-  background: var(--mapa-cola);
-  box-shadow: inset 0 0 0 4px var(--mapa-fondo);
-}
-
-.muestra--explorada {
-  width: 2.25rem;
-  border-color: var(--raya);
-  background: linear-gradient(90deg, var(--mapa-explorada-a), var(--mapa-explorada-b));
-}
-
-/* ── Ayuda ────────────────────────────────────────────────────────────────── */
-
-.ayuda {
-  display: grid;
-  gap: 0.9rem;
-  max-width: 72ch;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--raya);
-  color: var(--tinta-suave);
-  font-size: 0.9375rem;
-}
-
-.leyenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  color: var(--tinta);
-  list-style: none;
-}
-
-.leyenda li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.leyenda svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.trazo {
-  fill: none;
-  stroke: var(--ruta);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-}
-
-.trazo--grueso {
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-summary {
-  width: fit-content;
-  color: var(--tinta);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.atajos {
-  display: grid;
-  gap: 0.4rem;
-  margin-top: 0.75rem;
-}
-
-.atajos div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 0.75rem;
-}
-
-kbd {
-  padding: 0.05rem 0.4rem;
-  border: 1px solid var(--raya);
-  border-radius: 3px;
-  background: var(--superficie);
-  color: var(--tinta);
-  font: 500 0.8125rem/1.4 var(--fuente);
-}
-
-.pie {
-  margin-top: 2.5rem;
-  color: var(--tinta-suave);
-  font-size: 0.9375rem;
-}
-
-a {
-  color: var(--tinta);
-  text-underline-offset: 0.2em;
-}
-
-/* ── Comparar: dos paneles lado a lado, cada uno con su ficha debajo ──────── */
+/* ── Comparar: dos paneles lado a lado, cada uno con su lista encima ──────── */
 
 .paneles--dos .panel {
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  grid-template-areas: 'algoritmos' 'mapa' 'lectura' 'ficha';
   gap: 1rem;
+}
+
+.paneles--dos .algoritmos {
+  flex-direction: row;
+}
+
+.paneles--dos .algoritmo {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  padding-inline: 0.6rem;
+}
+
+.paneles--dos .algoritmo__nota {
+  display: none;
 }
 
 @media (min-width: 60rem) {
@@ -561,23 +564,218 @@ a {
   }
 }
 
-/* ── Pantallas estrechas ──────────────────────────────────────────────────── */
+/* ── Pintar y mapa nuevo ──────────────────────────────────────────────────── */
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.grupo legend {
+  float: left;
+  margin-right: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+/* Cada pincel muestra su terreno tal como se dibuja en el mapa. */
+.terreno {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.terreno input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.terreno:hover {
+  background: var(--relleno);
+}
+
+.terreno:has(input:checked) {
+  background: var(--relleno-fuerte);
+}
+
+.terreno:has(input:checked) .terreno__muestra {
+  box-shadow:
+    0 0 0 2px var(--pagina),
+    0 0 0 4px var(--tinta);
+}
+
+.terreno:has(input:focus-visible) {
+  outline: 3px solid var(--ruta);
+  outline-offset: 2px;
+}
+
+.terreno__muestra {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--mapa-linea);
+}
+
+.terreno__muestra--muro {
+  border-color: var(--mapa-muro);
+  background: var(--mapa-muro);
+}
+
+.terreno__muestra--barro {
+  background:
+    radial-gradient(circle at 28% 32%, var(--mapa-barro-trazo) 0 0.11rem, transparent 0.12rem),
+    radial-gradient(circle at 66% 44%, var(--mapa-barro-trazo) 0 0.11rem, transparent 0.12rem),
+    radial-gradient(circle at 40% 72%, var(--mapa-barro-trazo) 0 0.11rem, transparent 0.12rem), var(--mapa-barro);
+}
+
+.terreno__muestra--agua {
+  background:
+    linear-gradient(var(--mapa-agua-trazo) 0 0) 22% 34% / 36% 2px no-repeat,
+    linear-gradient(var(--mapa-agua-trazo) 0 0) 80% 62% / 36% 2px no-repeat,
+    var(--mapa-agua);
+}
+
+.terreno__muestra--libre {
+  border-color: var(--raya);
+  background: var(--mapa-fondo);
+}
+
+.terreno__nombre {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.15em;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.15;
+}
+
+.terreno__nombre small {
+  color: var(--tinta-suave);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+/* ── Cómo se usa ──────────────────────────────────────────────────────────── */
+
+.uso {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--raya);
+}
+
+.uso h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.uso__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem 2.5rem;
+  margin-block: 0.75rem 1.25rem;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.uso__columnas strong {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.glifo {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: var(--ruta);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+summary {
+  width: fit-content;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.atajos {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.atajos div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+}
+
+kbd {
+  padding: 0.15em 0.45em 0.05em;
+  border-radius: 4px;
+  background: var(--relleno);
+  color: var(--tinta);
+  font: 600 0.8125rem/1.4 var(--fuente);
+}
+
+.pie {
+  margin-top: 2.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+/* ── Pantallas medianas y estrechas: todo en una columna ──────────────────── */
 
 @media (max-width: 60rem) {
   .panel {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 'algoritmos' 'mapa' 'lectura' 'ficha';
     gap: 1rem;
+  }
+
+  .algoritmos {
+    flex-direction: row;
+  }
+
+  .algoritmo {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    padding-inline: 0.6rem;
+  }
+
+  .algoritmo__nota {
+    display: none;
   }
 }
 
 @media (max-width: 44rem) {
   .cabecera {
-    padding-block: 0.9rem 0.75rem;
+    padding-block: 1rem 0.9rem;
   }
 
   .marca {
     flex: 1;
-    font-size: 1.875rem;
+    font-size: 1.625rem;
   }
 
   .lema {
@@ -587,21 +785,18 @@ a {
   }
 
   .mandos {
-    gap: 0.5rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
   }
 
-  .mandos .boton {
-    padding-inline: 0.65rem;
-  }
-
-  .boton--principal {
+  .reproducir {
     flex: 1;
     min-width: 0;
   }
 
   .velocidad {
     flex: 1;
+    order: 1;
+    margin-left: 0;
   }
 
   .velocidad input {
@@ -609,23 +804,36 @@ a {
     width: 4rem;
   }
 
-  .casilla {
-    margin-left: 0.5rem;
+  .interruptor {
+    order: 2;
   }
 
   .solo-ancha {
     display: none;
   }
 
+  .algoritmo {
+    padding-inline: 0.35rem;
+  }
+
   /* Los pinceles se quedan pegados abajo para tenerlos a mano mientras se pinta. */
+  .herramientas {
+    display: contents;
+  }
+
+  .herramientas .grupo + .grupo {
+    margin-top: 1rem;
+  }
+
   .pinceles {
+    margin-top: 1.25rem;
     position: sticky;
     bottom: 0;
     z-index: 1;
     flex-wrap: nowrap;
-    margin: 1rem calc(-1 * clamp(1rem, 3vw, 2.5rem)) 0;
-    padding: 0.6rem clamp(1rem, 3vw, 2.5rem);
-    border-top: 1.5px solid var(--tinta);
+    margin-inline: calc(-1 * clamp(1rem, 3vw, 2.5rem));
+    padding: 0.5rem clamp(1rem, 3vw, 2.5rem) calc(0.5rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--raya);
     background: var(--pagina);
   }
 
@@ -633,17 +841,32 @@ a {
     display: none;
   }
 
-  .pinceles .opcion {
+  .terreno {
     flex: 1;
-  }
-
-  .pinceles .opcion span {
     flex-direction: column;
-    gap: 0.15rem;
-    padding-inline: 0.25rem;
+    gap: 0.3rem;
+    padding: 0.4rem 0.2rem 0.3rem;
+    text-align: center;
   }
 
-  .pinceles small {
+  .terreno__muestra {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .terreno__nombre {
+    align-items: center;
+    font-size: 0.875rem;
+  }
+
+  .terreno__nombre small {
     font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interruptor input,
+  .interruptor input::before {
+    transition: none;
   }
 }

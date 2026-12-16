@@ -12,6 +12,8 @@ export interface Ficha {
   buscar: Algoritmo;
   /** Si el camino que encuentra es siempre el mejor posible. */
   optimo: boolean;
+  /** Lo que garantiza, en dos o tres palabras, para la lista de algoritmos. */
+  nota: string;
   garantia: string;
   explicacion: string;
 }
@@ -23,6 +25,7 @@ export const ALGORITMOS: Ficha[] = [
     nombreLargo: 'Búsqueda en anchura',
     buscar: bfs,
     optimo: false,
+    nota: 'Menos pasos',
     garantia: 'Da el camino con menos pasos, pero no mira el coste',
     explicacion:
       'Explora en ondas: primero las casillas que están a un paso, luego las que están a dos, y así hasta dar con la meta. ' +
@@ -35,6 +38,7 @@ export const ALGORITMOS: Ficha[] = [
     nombreLargo: 'Búsqueda en profundidad',
     buscar: dfs,
     optimo: false,
+    nota: 'Sin garantía',
     garantia: 'No garantiza el camino más corto',
     explicacion:
       'Tira por un camino hasta que no puede seguir y solo entonces vuelve atrás para probar otro. ' +
@@ -47,6 +51,7 @@ export const ALGORITMOS: Ficha[] = [
     nombreLargo: 'Algoritmo de Dijkstra',
     buscar: dijkstra,
     optimo: true,
+    nota: 'Menor coste',
     garantia: 'Garantiza el camino de menor coste',
     explicacion:
       'Explora siempre la casilla a la que sale más barato llegar desde el inicio, así que rodea el barro y el agua cuando compensa. ' +
@@ -59,6 +64,7 @@ export const ALGORITMOS: Ficha[] = [
     nombreLargo: 'A estrella',
     buscar: aEstrella,
     optimo: true,
+    nota: 'Menor coste',
     garantia: 'Garantiza el camino de menor coste',
     explicacion:
       'Hace lo mismo que Dijkstra, pero a lo que cuesta llegar a cada casilla le suma lo que, como mínimo, falta hasta la meta. ' +
@@ -71,6 +77,7 @@ export const ALGORITMOS: Ficha[] = [
     nombreLargo: 'Búsqueda voraz',
     buscar: voraz,
     optimo: false,
+    nota: 'Sin garantía',
     garantia: 'No garantiza el camino más corto',
     explicacion:
       'Va siempre a la casilla que parece más cerca de la meta, sin tener en cuenta lo que lleva recorrido. ' +
