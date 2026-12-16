@@ -104,7 +104,9 @@ describe('algoritmos de búsqueda', () => {
   test('A* explora menos casillas que Dijkstra en campo abierto', () => {
     const c = crearCuadricula(20, 20);
     const [inicio, meta] = [0, c.terreno.length - 1];
-    expect(resolver(aEstrella(c, inicio, meta)).exploradas).toBeLessThan(resolver(dijkstra(c, inicio, meta)).exploradas);
+    expect(resolver(aEstrella(c, inicio, meta)).exploradas).toBeLessThan(
+      resolver(dijkstra(c, inicio, meta)).exploradas,
+    );
   });
 
   describe.each(ALGORITMOS)('$nombre', ({ buscar }) => {
@@ -166,18 +168,25 @@ describe('mapas generados', () => {
     return c.terreno.filter((t) => t === terreno).length;
   }
 
-  test.each(TAMANOS)('el laberinto perfecto de %i × %i se puede resolver y tiene un único camino', (columnas, filas) => {
-    for (let semilla = 1; semilla <= 25; semilla++) {
-      const { c, inicio, meta } = construir(laberintoPerfecto, columnas, filas, semilla);
-      expect(resolver(bfs(c, inicio, meta)).camino.length).toBeGreaterThan(0);
+  test.each(TAMANOS)(
+    'el laberinto perfecto de %i × %i se puede resolver y tiene un único camino',
+    (columnas, filas) => {
+      for (let semilla = 1; semilla <= 25; semilla++) {
+        const { c, inicio, meta } = construir(laberintoPerfecto, columnas, filas, semilla);
+        expect(resolver(bfs(c, inicio, meta)).camino.length).toBeGreaterThan(0);
 
-      // Es un árbol: todas las casillas libres están conectadas y hay una unión menos que casillas.
-      const libres = contar(c, 'libre');
-      const uniones = c.terreno.reduce((total, _, casilla) => total + (c.terreno[casilla] === 'libre' ? vecinas(c, casilla).length : 0), 0) / 2;
-      expect(resolver(bfs(c, inicio, -1)).exploradas).toBe(libres);
-      expect(uniones).toBe(libres - 1);
-    }
-  });
+        // Es un árbol: todas las casillas libres están conectadas y hay una unión menos que casillas.
+        const libres = contar(c, 'libre');
+        const uniones =
+          c.terreno.reduce(
+            (total, _, casilla) => total + (c.terreno[casilla] === 'libre' ? vecinas(c, casilla).length : 0),
+            0,
+          ) / 2;
+        expect(resolver(bfs(c, inicio, -1)).exploradas).toBe(libres);
+        expect(uniones).toBe(libres - 1);
+      }
+    },
+  );
 
   test.each(TAMANOS)('los muros aleatorios de %i × %i nunca cierran el paso', (columnas, filas) => {
     for (let semilla = 1; semilla <= 25; semilla++) {
