@@ -2,6 +2,7 @@ import '@fontsource/overpass/latin-400.css';
 import '@fontsource/overpass/latin-600.css';
 import '@fontsource/overpass/latin-800.css';
 import './estilos.css';
+import { ponerIconos } from './iconos';
 
 import { leerColores } from './colores';
 import { dibujar } from './dibujo';
@@ -262,6 +263,7 @@ document.addEventListener('keydown', (evento) => {
 mapaInicial(mundo);
 paneles[0].elegir('a-estrella');
 paneles[1].elegir('bfs');
+ponerIconos();
 ponerTema(document.documentElement.dataset.tema!);
 refrescar();
 // La primera búsqueda arranca sola, para que se vea de qué va esto nada más abrir la página.

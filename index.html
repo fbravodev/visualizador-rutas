@@ -28,36 +28,28 @@
       </h1>
       <p class="lema">Dibuja un mapa y mira cómo busca el camino cada algoritmo.</p>
       <button id="tema" class="boton-icono" type="button">
-        <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.5" />
-          <path
-            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
-          />
-        </svg>
-        <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" />
-        </svg>
+        <span class="icono icono-sol" data-icono="sol"></span>
+        <span class="icono icono-luna" data-icono="luna"></span>
       </button>
     </header>
 
     <main>
       <div class="mandos">
         <button id="iniciar" class="reproducir" type="button">
-          <svg class="icono icono-iniciar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5Z" /></svg>
-          <svg class="icono icono-pausar" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" />
-          </svg>
+          <span class="icono icono-iniciar" data-icono="iniciar"></span>
+          <span class="icono icono-pausar" data-icono="pausar"></span>
           <span id="iniciar-texto">Iniciar</span>
+          <kbd class="atajo solo-ancha">Espacio</kbd>
         </button>
         <button id="paso" class="boton" type="button">
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7ZM16.5 5h3v14h-3z" /></svg>
+          <span class="icono" data-icono="paso"></span>
           Un paso
+          <kbd class="atajo solo-ancha">S</kbd>
         </button>
         <button id="limpiar-camino" class="boton" type="button">
-          <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 3.5v4h4" />
-          </svg>
+          <span class="icono" data-icono="limpiar"></span>
           <span>Limpiar<span class="solo-ancha"> camino</span></span>
+          <kbd class="atajo solo-ancha">C</kbd>
         </button>
         <label class="velocidad">
           Velocidad
@@ -100,28 +92,19 @@
         <fieldset class="grupo">
           <legend>Mapa nuevo</legend>
           <button class="boton" type="button" data-mapa="laberinto">
-            <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3.5 3.5h17v17h-17zM3.5 9.5h9M11.5 15h9M15 3.5v6M8.5 15v5.5" />
-            </svg>
+            <span class="icono" data-icono="laberinto"></span>
             Laberinto
           </button>
           <button class="boton" type="button" data-mapa="muros">
-            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 3h5v5H3zM14 5h5v5h-5zM8 11h5v5H8zM3 16h5v5H3zM16 16h5v5h-5z" />
-            </svg>
+            <span class="icono" data-icono="muros"></span>
             Muros al azar
           </button>
           <button class="boton" type="button" data-mapa="charcas">
-            <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 13.5c0-4.5 3.5-8 8-8s7 3 7 6.5-3 7.5-8 7.5-7-2-7-6Z" />
-              <path d="M9 12h4M11 15.5h4" />
-            </svg>
+            <span class="icono" data-icono="charcas"></span>
             Charcas
           </button>
           <button id="limpiar-todo" class="boton" type="button">
-            <svg class="icono icono--trazo" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3.5 3.5h17v17h-17z" stroke-dasharray="3 3" />
-            </svg>
+            <span class="icono" data-icono="vacio"></span>
             Vacío
           </button>
         </fieldset>
@@ -153,7 +136,7 @@
         </p>
       </div>
       <details>
-        <summary>Atajos de teclado</summary>
+        <summary><span class="icono" data-icono="teclado"></span>Atajos de teclado</summary>
         <dl class="atajos">
           <div>
             <dt><kbd>Espacio</kbd></dt>
