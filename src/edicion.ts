@@ -22,9 +22,8 @@ export function conectarEdicion(
   let anterior = 0;
 
   const casillaBajo = (evento: PointerEvent): number => {
-    const caja = lienzo.getBoundingClientRect();
-    const columna = Math.floor(((evento.clientX - caja.left) / caja.width) * c.columnas);
-    const fila = Math.floor(((evento.clientY - caja.top) / caja.height) * c.filas);
+    const columna = Math.floor((evento.offsetX / lienzo.clientWidth) * c.columnas);
+    const fila = Math.floor((evento.offsetY / lienzo.clientHeight) * c.filas);
     return limitar(fila, c.filas) * c.columnas + limitar(columna, c.columnas);
   };
 

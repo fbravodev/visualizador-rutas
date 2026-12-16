@@ -6,6 +6,9 @@ export const SIN_VER = 0;
 export const EN_COLA = 1;
 export const EXPLORADA = 2;
 
+/** Grosor en píxeles del borde del mapa (el mismo que en la hoja de estilos). */
+const BORDE = 1.5;
+
 const numero = new Intl.NumberFormat('es');
 
 /** Un mapa con su algoritmo: lleva la búsqueda paso a paso y muestra sus cifras. */
@@ -83,11 +86,13 @@ export class Panel {
 
   /** Ajusta el lienzo al ancho disponible con casillas de un número entero de píxeles reales. */
   ajustar(mundo: Mundo): void {
-    const lado = Math.floor((this.marco.clientWidth * devicePixelRatio) / mundo.c.columnas);
+    const lado = Math.floor(((this.marco.clientWidth - 2 * BORDE) * devicePixelRatio) / mundo.c.columnas);
     if (lado < 1) return;
     this.lienzo.width = lado * mundo.c.columnas;
     this.lienzo.height = lado * mundo.c.filas;
     this.lienzo.style.width = `${this.lienzo.width / devicePixelRatio}px`;
+    // La ficha, cuando va debajo del mapa, mide lo mismo que él.
+    this.raiz.style.setProperty('--ancho-mapa', this.lienzo.style.width);
   }
 
   limpiar(): void {

@@ -288,8 +288,8 @@ fieldset {
 
 .mapa {
   display: block;
-  margin-inline: auto;
-  box-shadow: 0 0 0 1.5px var(--tinta);
+  box-sizing: content-box;
+  border: 1.5px solid var(--tinta);
   cursor: crosshair;
   touch-action: none;
   user-select: none;
@@ -301,6 +301,7 @@ fieldset {
 }
 
 .ficha {
+  max-width: calc(var(--ancho-mapa) + 3px);
   border: 1.5px solid var(--tinta);
   background: var(--superficie);
 }
