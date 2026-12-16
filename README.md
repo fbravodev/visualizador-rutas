@@ -2,7 +2,7 @@
 
 Visualizador web de algoritmos de búsqueda de rutas. Dibujas un mapa con muros, barro y agua, eliges un algoritmo y ves paso a paso por dónde busca y qué camino acaba encontrando.
 
-**Demo:** pendiente de publicar. <!-- Sustituir por el enlace cuando esté desplegada. -->
+**Pruébalo:** [fbravodev.github.io/visualizador-rutas](https://fbravodev.github.io/visualizador-rutas/)
 
 ![A* y BFS buscando el mismo camino, lado a lado](docs/demo.gif)
 
