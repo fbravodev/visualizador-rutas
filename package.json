@@ -1,0 +1,22 @@
+{
+  "name": "visualizador-rutas",
+  "version": "1.0.0",
+  "description": "Visualizador web de algoritmos de búsqueda de rutas",
+  "license": "MIT",
+  "author": "Ferran Bravo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
