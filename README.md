@@ -75,4 +75,4 @@ Las pruebas comparan Dijkstra y A\* con una búsqueda por fuerza bruta en ciento
 
 ## Licencia
 
-[MIT](LICENSE). La tipografía es [Barlow](https://github.com/jpt/barlow), con licencia SIL Open Font License.
+[MIT](LICENSE). La tipografía es [Overpass](https://github.com/RedHatOfficial/Overpass), con licencia SIL Open Font License.
